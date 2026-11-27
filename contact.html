@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact — Micah Samter | UX Portfolio</title>
+  <link rel="icon" type="image/webp" href="/assets/aistudio/M_-_Grey_6dfc2334.webp">
+  <link rel="apple-touch-icon" href="/assets/aistudio/M_-_Grey_6dfc2334.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/about.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="index.html" aria-label="Micah Samter Home">
+        <img class="brand-logo" src="images/logo1.svg" alt="Micah Samter">
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a class="nav-link" href="index.html">Home</a>
+        <a class="nav-link" href="work.html">Work</a>
+        <a class="nav-link" href="about.html">About</a>
+        <a class="nav-link is-active" href="contact.html" aria-current="page">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <section class="contact-section" aria-labelledby="contact-heading">
+      <div class="container">
+        <div class="contact-card">
+          <h1 id="contact-heading" class="section-heading">Let's Connect and Talk UX</h1>
+          <p class="section-subtitle">Have a project in mind or want to discuss UX research and design? Send a note below.</p>
+
+          <form id="contact-form" class="contact-form">
+            <div class="form-field">
+              <label for="name">Name</label>
+              <input type="text" id="name" name="name" required>
+            </div>
+
+            <div class="form-field">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" required>
+            </div>
+
+            <div class="form-field">
+              <label for="subject">Subject</label>
+              <input type="text" id="subject" name="subject" required>
+            </div>
+
+            <div class="form-field">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" required></textarea>
+            </div>
+
+            <div>
+              <button type="submit" class="btn btn-primary">Send Message</button>
+            </div>
+
+            <p id="form-status" class="form-status" role="status" aria-live="polite">
+              Thanks for reaching out! Your message has been recorded.
+            </p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-left">
+        <a href="index.html" aria-label="Navigate Home">
+          <img class="footer-logo" src="images/logo2.svg" alt="Micah Samter Logo">
+        </a>
+        <div class="footer-meta">
+          <p><a href="mailto:micah.samter@proton.me">micah.samter@proton.me</a></p>
+          <p>Micah Samter &copy; 2023. All Rights Reserved.</p>
+        </div>
+      </div>
+
+      <ul class="social-list" aria-label="Social Links">
+        <li>
+          <a class="social-link" href="mailto:micah.samter@proton.me" aria-label="Email Micah Samter" title="micah.samter@proton.me">
+            <img class="social-icon" src="images/mail.svg" alt="Email">
+          </a>
+        </li>
+        <li>
+          <a class="social-link" href="https://www.linkedin.com/in/micahsamter/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+            <img class="social-icon" src="images/linkedin.svg" alt="LinkedIn">
+          </a>
+        </li>
+        <li>
+          <a class="social-link" href="https://github.com/msamter" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+            <img class="social-icon" src="images/github.svg" alt="GitHub">
+          </a>
+        </li>
+      </ul>
+    </div>
+  </footer>
+
+  <script>
+    const form = document.getElementById('contact-form');
+    const statusEl = document.getElementById('form-status');
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      statusEl.classList.add('is-visible');
+      form.reset();
+    });
+  </script>
+</body>
+</html>
