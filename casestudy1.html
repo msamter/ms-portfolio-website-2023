@@ -10,28 +10,48 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/about.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="css/about.css?v=2">
 </head>
 <body>
+  <div class="scroll-progress">
+    <div id="scroll-progress-bar" class="scroll-progress-bar" role="progressbar" aria-label="Case study reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+  </div>
   <header class="site-header">
-    <div class="header-inner">
-      <a class="brand-link" href="index.html" aria-label="Micah Samter Home">
-        <img class="brand-logo" src="images/logo1.svg" alt="Micah Samter" width="147" height="100" decoding="async">
-      </a>
+    <nav class="navbar navbar-expand-md navbar-light site-navbar" aria-label="Primary Navigation">
+      <div class="container header-inner">
+        <a class="navbar-brand brand-link" href="index.html" aria-label="Micah Samter — Home">
+          <img class="brand-logo" src="images/logo1.svg" alt="" aria-hidden="true" width="147" height="100" decoding="async">
+        </a>
 
-      <nav class="nav-links" aria-label="Primary Navigation">
-        <a class="nav-link" href="index.html">Home</a>
-        <a class="nav-link is-active" href="work.html" aria-current="page">Work</a>
-        <a class="nav-link" href="about.html">About</a>
-        <a class="nav-link" href="contact.html">Contact</a>
-      </nav>
-    </div>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#primaryNavbar" aria-controls="primaryNavbar" aria-expanded="false" aria-label="Toggle primary navigation menu">
+          <span class="navbar-toggler-icon" aria-hidden="true"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="primaryNavbar">
+          <ul class="navbar-nav ml-auto nav-links">
+            <li class="nav-item">
+              <a class="nav-link" href="index.html">Home</a>
+            </li>
+            <li class="nav-item active">
+              <a class="nav-link is-active" href="work.html">Work</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="about.html">About</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="contact.html">Contact</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
   </header>
 
   <main class="page-main">
     <section class="case-study-hero" aria-labelledby="case-heading">
       <div class="container">
-        <a class="back-link" href="work.html">&larr; Back to Work</a>
+        <a class="back-link" href="work.html" aria-label="Back to Work portfolio page"><span aria-hidden="true">&larr;</span> Back to Work</a>
 
         <div class="case-study-header">
           <p class="about-meta">
@@ -48,7 +68,7 @@
         <div class="case-study-hero-media">
           <img
             src="images/wellread.svg"
-            alt="WellRead Mobile App Mockup"
+            alt="WellRead mobile app UI mockup displaying curated book discovery and local reading community screens"
             width="492"
             height="256"
             fetchpriority="high"
@@ -86,7 +106,7 @@
             <div class="iterations-grid">
               <article class="iteration-card">
                 <div class="iteration-media">
-                  <img src="images/prototype-l.jpg" alt="WellRead Low Fidelity Prototype" width="1427" height="591" loading="lazy" decoding="async">
+                  <img src="images/prototype-l.jpg" alt="WellRead low-fidelity wireframe prototype showing initial mobile screen layouts and onboarding flow" width="1427" height="591" loading="lazy" decoding="async">
                 </div>
                 <div class="iteration-caption">
                   <span class="skill-index">01</span>
@@ -96,7 +116,7 @@
 
               <article class="iteration-card">
                 <div class="iteration-media">
-                  <img src="images/prototype-m.jpg" alt="WellRead Mid Fidelity Prototype" width="1023" height="768" loading="lazy" decoding="async">
+                  <img src="images/prototype-m.jpg" alt="WellRead mid-fidelity wireframe prototype detailing book discovery, local book swaps, and detail views" width="1023" height="768" loading="lazy" decoding="async">
                 </div>
                 <div class="iteration-caption">
                   <span class="skill-index">02</span>
@@ -106,7 +126,7 @@
 
               <article class="iteration-card">
                 <div class="iteration-media">
-                  <img src="images/prototype-h.jpg" alt="WellRead High Fidelity Prototype" width="875" height="804" loading="lazy" decoding="async">
+                  <img src="images/prototype-h.jpg" alt="WellRead high-fidelity visual mobile prototype featuring final branding, typography, and book detail screens" width="875" height="804" loading="lazy" decoding="async">
                 </div>
                 <div class="iteration-caption">
                   <span class="skill-index">03</span>
@@ -141,8 +161,8 @@
           </section>
 
           <nav class="case-nav-footer" aria-label="Case Study Navigation">
-            <a class="btn btn-secondary" href="work.html">&larr; View All Projects</a>
-            <a class="btn btn-primary" href="casestudy2.html">Next: Backpack Buddies &rarr;</a>
+            <a class="btn btn-outline-secondary" role="button" href="work.html" aria-label="View all UX projects"><span aria-hidden="true">&larr;</span> View All Projects</a>
+            <a class="btn btn-dark" role="button" href="casestudy2.html" aria-label="Next case study: Backpack Buddies">Next: Backpack Buddies <span aria-hidden="true">&rarr;</span></a>
           </nav>
         </div>
       </div>
@@ -152,33 +172,37 @@
   <footer class="site-footer">
     <div class="footer-inner">
       <div class="footer-left">
-        <a href="index.html" aria-label="Navigate Home">
-          <img class="footer-logo" src="images/logo2.svg" alt="Micah Samter Logo" width="95" height="64" loading="lazy" decoding="async">
+        <a href="index.html" aria-label="Micah Samter — Return to Home page">
+          <img class="footer-logo" src="images/logo2.svg" alt="" aria-hidden="true" width="95" height="64" loading="lazy" decoding="async">
         </a>
         <div class="footer-meta">
-          <p><a href="mailto:micah.samter@proton.me">micah.samter@proton.me</a></p>
+          <p><a href="mailto:micah.samter@proton.me" aria-label="Email Micah Samter at micah.samter@proton.me">micah.samter@proton.me</a></p>
           <p>Micah Samter &copy; 2023. All Rights Reserved.</p>
         </div>
       </div>
 
       <ul class="social-list" aria-label="Social Links">
         <li>
-          <a class="social-link" href="mailto:micah.samter@proton.me" aria-label="Email Micah Samter" title="micah.samter@proton.me">
-            <img class="social-icon" src="images/mail.svg" alt="Email" width="20" height="20" loading="lazy" decoding="async">
+          <a class="social-link" href="mailto:micah.samter@proton.me" aria-label="Email Micah Samter at micah.samter@proton.me" title="micah.samter@proton.me">
+            <img class="social-icon" src="images/mail.svg" alt="" aria-hidden="true" width="20" height="20" loading="lazy" decoding="async">
           </a>
         </li>
         <li>
-          <a class="social-link" href="https://www.linkedin.com/in/micahsamter/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-            <img class="social-icon" src="images/linkedin.svg" alt="LinkedIn" width="20" height="20" loading="lazy" decoding="async">
+          <a class="social-link" href="https://www.linkedin.com/in/micahsamter/" target="_blank" rel="noopener noreferrer" aria-label="Visit Micah Samter on LinkedIn (opens in a new tab)">
+            <img class="social-icon" src="images/linkedin.svg" alt="" aria-hidden="true" width="20" height="20" loading="lazy" decoding="async">
           </a>
         </li>
         <li>
-          <a class="social-link" href="https://github.com/msamter" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-            <img class="social-icon" src="images/github.svg" alt="GitHub" width="20" height="20" loading="lazy" decoding="async">
+          <a class="social-link" href="https://github.com/msamter" target="_blank" rel="noopener noreferrer" aria-label="Visit Micah Samter on GitHub (opens in a new tab)">
+            <img class="social-icon" src="images/github.svg" alt="" aria-hidden="true" width="20" height="20" loading="lazy" decoding="async">
           </a>
         </li>
       </ul>
     </div>
   </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.slim.min.js" crossorigin="anonymous" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous" defer></script>
+  <script src="js/scroll-progress.js" defer></script>
 </body>
 </html>
