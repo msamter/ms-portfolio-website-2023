@@ -851,71 +851,6 @@ button:focus-visible {
   color: var(--accent-hover);
 }
 
-/* Sitemap Page */
-.sitemap-section {
-  padding: 56px 0 80px;
-}
-
-.sitemap-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 28px;
-  margin-top: 32px;
-}
-
-.sitemap-group {
-  background-color: var(--bg-subtle);
-  border: 1px solid var(--border-hairline);
-  border-radius: 14px;
-  padding: 28px;
-}
-
-.sitemap-group h2 {
-  font-family: var(--font-display);
-  font-size: 20px;
-  font-weight: 600;
-  line-height: 1.25;
-  color: var(--text-primary);
-  margin: 0 0 18px;
-}
-
-.sitemap-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.sitemap-item a {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  padding: 10px 12px;
-  border-radius: 8px;
-  transition: background-color 150ms ease;
-}
-
-.sitemap-item a:hover {
-  background-color: var(--bg-canvas);
-}
-
-.sitemap-title {
-  font-size: 15px;
-  font-weight: 600;
-  color: var(--text-primary);
-}
-
-.sitemap-desc {
-  font-size: 14px;
-  color: var(--text-muted);
-}
-
-.sitemap-item a:hover .sitemap-title {
-  color: var(--accent-hover);
-}
-
 /* 404 Fallback */
 .not-found-main {
   display: flex;
@@ -1043,7 +978,6 @@ button:focus-visible {
   .skills-section,
   .work-section,
   .contact-section,
-  .sitemap-section,
   .case-study-body {
     padding: 40px 0 56px;
   }
@@ -1055,8 +989,7 @@ button:focus-visible {
   .skills-grid,
   .work-cards-grid,
   .case-overview-grid,
-  .iterations-grid,
-  .sitemap-grid {
+  .iterations-grid {
     grid-template-columns: 1fr;
   }
 

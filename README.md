@@ -11,7 +11,6 @@ A responsive UX/UI design portfolio built with React, TypeScript, React Router, 
 - `/casestudy1` — WellRead Mobile App Case Study (with reading scroll progress bar and Figma prototype)
 - `/casestudy2` — Backpack Buddies Website UI Redesign Case Study (with reading scroll progress bar and Figma prototype)
 - `/casestudy3` — Department of Energy Website UI Redesign Case Study (with reading scroll progress bar and Figma prototype)
-- `/sitemap` — HTML Sitemap (plus `/sitemap.xml` and `/robots.txt`)
 
 Legacy `.html` URLs (such as `/work.html` and `/casestudy1.html`) automatically redirect to their clean React routes.
 

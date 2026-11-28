@@ -58,14 +58,6 @@ export interface SocialLink {
   external: boolean;
 }
 
-export interface SitemapEntry {
-  to: string;
-  title: string;
-  description: string;
-  ariaLabel?: string;
-  isExternalFile?: boolean;
-}
-
 export const SITE_EMAIL = 'micah.samter@proton.me';
 
 export const HOME_UX_SKILLS: UxSkill[] = [
@@ -316,54 +308,5 @@ export const SOCIAL_LINKS: SocialLink[] = [
     icon: '/images/github.svg',
     ariaLabel: 'Visit Micah Samter on GitHub (opens in a new tab)',
     external: true,
-  },
-];
-
-export const SITEMAP_PRIMARY_PAGES: SitemapEntry[] = [
-  {
-    to: '/',
-    title: 'Home',
-    description: 'Portfolio overview, UX skills, and featured projects.',
-  },
-  {
-    to: '/work',
-    title: 'Work',
-    description:
-      'Selected UX research, mobile app, and web redesign case studies.',
-  },
-  {
-    to: '/about',
-    title: 'About',
-    description: 'Background, UX philosophy, and core design capabilities.',
-  },
-  {
-    to: '/contact',
-    title: 'Contact',
-    description: 'Get in touch to discuss UX research and product design.',
-  },
-];
-
-export const SITEMAP_RESOURCES: SitemapEntry[] = [
-  {
-    to: '/casestudy1',
-    title: 'WellRead',
-    description: 'Mobile App Case Study Team Project',
-  },
-  {
-    to: '/casestudy2',
-    title: 'Backpack Buddies',
-    description: 'Non-profit Website UI Redesign Team Project',
-  },
-  {
-    to: '/casestudy3',
-    title: 'Department of Energy',
-    description: 'Government Agency Website UI Redesign',
-  },
-  {
-    to: '/sitemap.xml',
-    title: 'XML Sitemap',
-    description: 'Machine-readable sitemap for search engines.',
-    ariaLabel: 'Open XML Sitemap for search engines',
-    isExternalFile: true,
   },
 ];

@@ -5,7 +5,6 @@ import { WorkPage } from './pages/WorkPage';
 import { AboutPage } from './pages/AboutPage';
 import { ContactPage } from './pages/ContactPage';
 import { CaseStudyPage } from './pages/CaseStudyPage';
-import { SitemapPage } from './pages/SitemapPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 
 export function App() {
@@ -56,12 +55,6 @@ export function App() {
         <Route
           path="/casestudy3.html"
           element={<Navigate to="/casestudy3" replace />}
-        />
-
-        <Route path="/sitemap" element={<SitemapPage />} />
-        <Route
-          path="/sitemap.html"
-          element={<Navigate to="/sitemap" replace />}
         />
 
         <Route path="*" element={<NotFoundPage />} />
