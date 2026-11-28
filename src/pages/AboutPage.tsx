@@ -2,12 +2,13 @@ import { Link } from 'react-router-dom';
 import { Layout } from '../components/Layout';
 import { SkillsSection } from '../components/SkillsSection';
 import { ABOUT_UX_SKILLS } from '../data/portfolioData';
+import { ROUTE_META } from '../data/routeMeta';
 
 export function AboutPage() {
   return (
     <Layout
-      title="About — Micah Samter | UX Portfolio"
-      description="About Micah Samter, UX Generalist in Atlanta, Georgia focused on user research, accessibility, and user-centered design."
+      title={ROUTE_META.about.title}
+      description={ROUTE_META.about.description}
     >
       <section className="about-hero" aria-labelledby="about-heading">
         <div className="container">
@@ -68,7 +69,6 @@ export function AboutPage() {
               <div className="about-actions">
                 <Link
                   className="btn btn-dark"
-                  role="button"
                   to="/work"
                   aria-label="Explore UX design projects"
                 >

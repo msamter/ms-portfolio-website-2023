@@ -1,19 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
 
-type JQueryCollection = {
-  on: (events: string, handler: () => void) => JQueryCollection;
-  off: (events: string, handler: () => void) => JQueryCollection;
-};
-
-type JQueryStatic = (target: Window | Document | Element) => JQueryCollection;
-
-declare global {
-  interface Window {
-    jQuery?: JQueryStatic;
-  }
-}
-
 export function ScrollProgressBar() {
   const barRef = useRef<HTMLDivElement | null>(null);
   const { pathname } = useLocation();
@@ -44,14 +31,9 @@ export function ScrollProgressBar() {
       rafId = window.requestAnimationFrame(updateProgress);
     };
 
-    const $ = window.jQuery;
-    if (typeof $ === 'function') {
-      $(window).on('scroll.caseStudyProgress resize.caseStudyProgress load.caseStudyProgress', scheduleUpdate);
-    } else {
-      window.addEventListener('scroll', scheduleUpdate, { passive: true });
-      window.addEventListener('resize', scheduleUpdate, { passive: true });
-      window.addEventListener('load', scheduleUpdate);
-    }
+    window.addEventListener('scroll', scheduleUpdate, { passive: true });
+    window.addEventListener('resize', scheduleUpdate, { passive: true });
+    window.addEventListener('load', scheduleUpdate);
 
     let resizeObserver: ResizeObserver | null = null;
     if (typeof ResizeObserver === 'function') {
@@ -65,13 +47,9 @@ export function ScrollProgressBar() {
       if (rafId !== null) {
         window.cancelAnimationFrame(rafId);
       }
-      if (typeof $ === 'function') {
-        $(window).off('scroll.caseStudyProgress resize.caseStudyProgress load.caseStudyProgress', scheduleUpdate);
-      } else {
-        window.removeEventListener('scroll', scheduleUpdate);
-        window.removeEventListener('resize', scheduleUpdate);
-        window.removeEventListener('load', scheduleUpdate);
-      }
+      window.removeEventListener('scroll', scheduleUpdate);
+      window.removeEventListener('resize', scheduleUpdate);
+      window.removeEventListener('load', scheduleUpdate);
       if (resizeObserver) {
         resizeObserver.disconnect();
       }

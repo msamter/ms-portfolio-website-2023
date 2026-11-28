@@ -1,12 +1,13 @@
 import { Link } from 'react-router-dom';
 import { Layout } from '../components/Layout';
 import { CASE_STUDIES } from '../data/portfolioData';
+import { ROUTE_META } from '../data/routeMeta';
 
 export function WorkPage() {
   return (
     <Layout
-      title="Work — Micah Samter | UX Portfolio"
-      description="Selected UX research, mobile app, and website redesign case studies by Micah Samter."
+      title={ROUTE_META.work.title}
+      description={ROUTE_META.work.description}
     >
       <section className="work-page-hero" aria-labelledby="work-page-heading">
         <div className="container">
@@ -49,7 +50,6 @@ export function WorkPage() {
                   <Link
                     to={study.slug}
                     className="btn btn-dark"
-                    role="button"
                     aria-label={study.workButtonAriaLabel}
                   >
                     View Project
