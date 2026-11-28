@@ -2,12 +2,13 @@ import { Link } from 'react-router-dom';
 import { Layout } from '../components/Layout';
 import { SkillsSection } from '../components/SkillsSection';
 import { CASE_STUDIES, HOME_UX_SKILLS } from '../data/portfolioData';
+import { ROUTE_META } from '../data/routeMeta';
 
 export function HomePage() {
   return (
     <Layout
-      title="Micah Samter | UX Portfolio"
-      description="Micah Samter — UX Generalist based in Atlanta, Georgia. Designing intuitive, accessible digital experiences grounded in user research."
+      title={ROUTE_META.home.title}
+      description={ROUTE_META.home.description}
     >
       <section className="home-hero" aria-labelledby="home-heading">
         <div className="container">
@@ -73,7 +74,6 @@ export function HomePage() {
                   <p>{study.homeDescription}</p>
                   <Link
                     className="btn btn-dark"
-                    role="button"
                     to={study.slug}
                     aria-label={study.homeButtonAriaLabel}
                   >

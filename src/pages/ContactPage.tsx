@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { Layout } from '../components/Layout';
 import { SITE_EMAIL } from '../data/portfolioData';
+import { ROUTE_META } from '../data/routeMeta';
 
 export function ContactPage() {
   const [name, setName] = useState('');
@@ -35,8 +36,8 @@ export function ContactPage() {
 
   return (
     <Layout
-      title="Contact — Micah Samter | UX Portfolio"
-      description="Get in touch with Micah Samter to discuss UX research, product design, and accessibility projects."
+      title={ROUTE_META.contact.title}
+      description={ROUTE_META.contact.description}
     >
       <section className="contact-section" aria-labelledby="contact-heading">
         <div className="container">
@@ -60,6 +61,7 @@ export function ContactPage() {
                   type="text"
                   id="name"
                   name="name"
+                  autoComplete="name"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   required
@@ -72,6 +74,7 @@ export function ContactPage() {
                   type="email"
                   id="email"
                   name="email"
+                  autoComplete="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   required

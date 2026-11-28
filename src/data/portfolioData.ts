@@ -1,3 +1,5 @@
+import { ROUTE_META } from './routeMeta';
+
 export interface UxSkill {
   index: string;
   title: string;
@@ -118,9 +120,8 @@ export const CASE_STUDIES: CaseStudy[] = [
   {
     id: 'casestudy1',
     slug: '/casestudy1',
-    pageTitle: 'WellRead Case Study — Micah Samter | UX Portfolio',
-    metaDescription:
-      'WellRead mobile app UX case study by Micah Samter — user research, wireframes, prototype iterations, and interactive Figma demo.',
+    pageTitle: ROUTE_META.casestudy1.title,
+    metaDescription: ROUTE_META.casestudy1.description,
     kicker: 'Mobile App Case Study Team Project',
     homeTitle: 'WellRead',
     title: 'WellRead',
@@ -190,9 +191,8 @@ export const CASE_STUDIES: CaseStudy[] = [
   {
     id: 'casestudy2',
     slug: '/casestudy2',
-    pageTitle: 'Backpack Buddies Case Study — Micah Samter | UX Portfolio',
-    metaDescription:
-      'Backpack Buddies non-profit website UI redesign case study by Micah Samter — accessibility research, branding, and Figma prototype.',
+    pageTitle: ROUTE_META.casestudy2.title,
+    metaDescription: ROUTE_META.casestudy2.description,
     kicker: 'Non-profit Website UI Redesign Team Project',
     homeTitle: 'Backpack Buddies',
     title: 'Backpack Buddies',
@@ -236,9 +236,8 @@ export const CASE_STUDIES: CaseStudy[] = [
   {
     id: 'casestudy3',
     slug: '/casestudy3',
-    pageTitle: 'Department of Energy Case Study — Micah Samter | UX Portfolio',
-    metaDescription:
-      'Department of Energy (Energy.gov) website UI redesign case study by Micah Samter focused on user experience and accessibility.',
+    pageTitle: ROUTE_META.casestudy3.title,
+    metaDescription: ROUTE_META.casestudy3.description,
     kicker: 'Government Agency Website UI Redesign',
     homeTitle: 'Energy.gov',
     title: 'Department of Energy',

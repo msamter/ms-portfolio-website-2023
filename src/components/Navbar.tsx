@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 
 interface NavItem {
@@ -62,6 +62,8 @@ const NAV_ITEMS: NavItem[] = [
 export function Navbar() {
   const { pathname } = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
+  const headerRef = useRef<HTMLElement | null>(null);
+  const togglerRef = useRef<HTMLButtonElement | null>(null);
   const currentPath = normalizePath(pathname);
 
   useEffect(() => {
@@ -70,17 +72,48 @@ export function Navbar() {
 
   useEffect(() => {
     if (!menuOpen) return;
+
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         setMenuOpen(false);
+        togglerRef.current?.focus();
       }
     };
+
+    const handlePointerDown = (event: PointerEvent) => {
+      if (
+        headerRef.current &&
+        event.target instanceof Node &&
+        !headerRef.current.contains(event.target)
+      ) {
+        setMenuOpen(false);
+      }
+    };
+
+    const desktopMediaQuery =
+      typeof window.matchMedia === 'function'
+        ? window.matchMedia('(min-width: 768px)')
+        : null;
+
+    const handleBreakpointChange = (event: MediaQueryListEvent) => {
+      if (event.matches) {
+        setMenuOpen(false);
+      }
+    };
+
     window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    document.addEventListener('pointerdown', handlePointerDown);
+    desktopMediaQuery?.addEventListener('change', handleBreakpointChange);
+
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      document.removeEventListener('pointerdown', handlePointerDown);
+      desktopMediaQuery?.removeEventListener('change', handleBreakpointChange);
+    };
   }, [menuOpen]);
 
   return (
-    <header className="site-header">
+    <header ref={headerRef} className="site-header">
       <nav
         className="navbar navbar-expand-md navbar-light site-navbar"
         aria-label="Primary Navigation"
@@ -103,6 +136,7 @@ export function Navbar() {
           </Link>
 
           <button
+            ref={togglerRef}
             className="navbar-toggler"
             type="button"
             aria-controls="primaryNavbar"

@@ -1,11 +1,12 @@
 import { Link } from 'react-router-dom';
 import { Layout } from '../components/Layout';
+import { ROUTE_META } from '../data/routeMeta';
 
 export function NotFoundPage() {
   return (
     <Layout
-      title="Page Not Found — Micah Samter | UX Portfolio"
-      description="The page you requested could not be found on Micah Samter's UX portfolio."
+      title={ROUTE_META.notFound.title}
+      description={ROUTE_META.notFound.description}
       mainClassName="not-found-main"
     >
       <div className="not-found-inner">
@@ -20,7 +21,6 @@ export function NotFoundPage() {
         </p>
         <Link
           className="btn btn-dark"
-          role="button"
           to="/"
           aria-label="Return to Home page"
         >

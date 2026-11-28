@@ -35,9 +35,16 @@ export function Layout({
 
   return (
     <>
+      <a className="skip-link" href="#main-content">
+        Skip to main content
+      </a>
       {topElement}
       <Navbar />
-      <main className={mainClassName ? `page-main ${mainClassName}` : 'page-main'}>
+      <main
+        id="main-content"
+        tabIndex={-1}
+        className={mainClassName ? `page-main ${mainClassName}` : 'page-main'}
+      >
         {children}
       </main>
       <Footer />

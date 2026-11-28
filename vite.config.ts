@@ -2,51 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
-
-interface StaticRouteMeta {
-  route: string;
-  title: string;
-  description: string;
-}
-
-const STATIC_ROUTES: StaticRouteMeta[] = [
-  {
-    route: 'work',
-    title: 'Work — Micah Samter | UX Portfolio',
-    description:
-      'Selected UX research, mobile app, and website redesign case studies by Micah Samter.',
-  },
-  {
-    route: 'about',
-    title: 'About — Micah Samter | UX Portfolio',
-    description:
-      'About Micah Samter, UX Generalist in Atlanta, Georgia focused on user research, accessibility, and user-centered design.',
-  },
-  {
-    route: 'contact',
-    title: 'Contact — Micah Samter | UX Portfolio',
-    description:
-      'Get in touch with Micah Samter to discuss UX research, product design, and accessibility projects.',
-  },
-  {
-    route: 'casestudy1',
-    title: 'WellRead Case Study — Micah Samter | UX Portfolio',
-    description:
-      'WellRead mobile app UX case study by Micah Samter — user research, wireframes, prototype iterations, and interactive Figma demo.',
-  },
-  {
-    route: 'casestudy2',
-    title: 'Backpack Buddies Case Study — Micah Samter | UX Portfolio',
-    description:
-      'Backpack Buddies non-profit website UI redesign case study by Micah Samter — accessibility research, branding, and Figma prototype.',
-  },
-  {
-    route: 'casestudy3',
-    title: 'Department of Energy Case Study — Micah Samter | UX Portfolio',
-    description:
-      'Department of Energy (Energy.gov) website UI redesign case study by Micah Samter focused on user experience and accessibility.',
-  },
-];
+import { STATIC_ROUTES, type RouteMeta } from './src/data/routeMeta.ts';
 
 function escapeAttr(value: string): string {
   return value.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
@@ -59,7 +15,7 @@ function escapeHtml(value: string): string {
     .replace(/>/g, '&gt;');
 }
 
-function withRouteMeta(baseHtml: string, meta: StaticRouteMeta): string {
+function withRouteMeta(baseHtml: string, meta: RouteMeta): string {
   const safeTitle = escapeHtml(meta.title);
   const safeTitleAttr = escapeAttr(meta.title);
   const safeDescAttr = escapeAttr(meta.description);

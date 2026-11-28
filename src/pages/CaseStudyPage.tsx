@@ -51,7 +51,7 @@ export function CaseStudyPage({ studyId }: CaseStudyPageProps) {
         </div>
       </section>
 
-      <section className="case-study-body">
+      <div className="case-study-body">
         <div className="container">
           <div className="case-study-sections">
             <div className="case-overview-grid">
@@ -151,7 +151,6 @@ export function CaseStudyPage({ studyId }: CaseStudyPageProps) {
             <nav className="case-nav-footer" aria-label="Case Study Navigation">
               <Link
                 className="btn btn-outline-secondary"
-                role="button"
                 to={study.prevLink.to}
                 aria-label={study.prevLink.ariaLabel}
               >
@@ -165,7 +164,6 @@ export function CaseStudyPage({ studyId }: CaseStudyPageProps) {
 
               <Link
                 className="btn btn-dark"
-                role="button"
                 to={study.nextLink.to}
                 aria-label={study.nextLink.ariaLabel}
               >
@@ -180,7 +178,7 @@ export function CaseStudyPage({ studyId }: CaseStudyPageProps) {
             </nav>
           </div>
         </div>
-      </section>
+      </div>
     </Layout>
   );
 }
