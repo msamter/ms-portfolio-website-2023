@@ -128,9 +128,23 @@ export function CaseStudyPage({ studyId }: CaseStudyPageProps) {
                   title={study.prototypeIframeTitle}
                   src={study.prototypeEmbedUrl}
                   loading="lazy"
+                  allow="fullscreen"
                   allowFullScreen
+                  referrerPolicy="strict-origin-when-cross-origin"
                 />
               </div>
+              <p className="prototype-fallback">
+                Having trouble viewing the embed?{' '}
+                <a
+                  href={study.prototypeDirectUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Open ${study.title} interactive prototype in Figma (opens in a new tab)`}
+                >
+                  Open prototype in Figma{' '}
+                  <span aria-hidden="true">&#8599;</span>
+                </a>
+              </p>
             </section>
 
             <section

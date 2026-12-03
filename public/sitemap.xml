@@ -1,31 +1,31 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://msamter.github.io/ms-portfolio-website-2023/</loc>
+    <loc>https://ms-portfolio-website-2023.micahsamter.com/</loc>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://msamter.github.io/ms-portfolio-website-2023/work</loc>
+    <loc>https://ms-portfolio-website-2023.micahsamter.com/work</loc>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://msamter.github.io/ms-portfolio-website-2023/about</loc>
+    <loc>https://ms-portfolio-website-2023.micahsamter.com/about</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://msamter.github.io/ms-portfolio-website-2023/contact</loc>
+    <loc>https://ms-portfolio-website-2023.micahsamter.com/contact</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://msamter.github.io/ms-portfolio-website-2023/casestudy1</loc>
+    <loc>https://ms-portfolio-website-2023.micahsamter.com/casestudy1</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://msamter.github.io/ms-portfolio-website-2023/casestudy2</loc>
+    <loc>https://ms-portfolio-website-2023.micahsamter.com/casestudy2</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://msamter.github.io/ms-portfolio-website-2023/casestudy3</loc>
+    <loc>https://ms-portfolio-website-2023.micahsamter.com/casestudy3</loc>
     <priority>0.8</priority>
   </url>
 </urlset>

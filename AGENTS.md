@@ -8,9 +8,8 @@ This file documents the technical stack, design tokens, accessibility requiremen
 
 - **Core stack:** React 19, TypeScript (strict mode), React Router DOM 7 (`BrowserRouter`), and Vite 8 (`@vitejs/plugin-react`).
 - **Styling:**
-  - Single custom stylesheet at `src/styles/portfolio.css` (imported in `src/main.tsx`), using CSS custom properties, CSS Grid, and Flexbox for all page layouts and components.
-  - Bootstrap `4.6.2` CSS is loaded via jsDelivr CDN in `index.html` (no jQuery or Bootstrap JS bundle). Bootstrap is used selectively for navbar collapse classes (`.navbar`, `.navbar-expand-md`, `.navbar-light`, `.navbar-toggler`, `.navbar-collapse`), minor utilities (`ml-auto`, `justify-content-center`), and buttons (`.btn`, `.btn-dark`, `.btn-outline-secondary`).
-  - **Do not** introduce Tailwind CSS, CSS-in-JS libraries, or competing component frameworks unless explicitly requested.
+  - Single self-contained stylesheet at `src/styles/portfolio.css` (imported in `src/main.tsx`), using CSS custom properties, CSS Grid, and Flexbox for all page layouts, responsive navigation collapse, utilities, and buttons (`.btn`, `.btn-dark`, `.btn-outline-secondary`).
+  - **Do not** introduce Bootstrap CDN, Tailwind CSS, CSS-in-JS libraries, or competing component frameworks unless explicitly requested.
 - **Data & Content:**
   - Portfolio content, skills, case studies, `SITE_EMAIL`, and `SOCIAL_LINKS` live in `src/data/portfolioData.ts`; shared route titles and descriptions live in `src/data/routeMeta.ts`. Keep data centralized there instead of duplicating copy, metadata, or email addresses across pages.
   - Static assets live in `public/` (`/images/...`, `/assets/aistudio/...`) and are referenced with root-relative paths.
@@ -51,8 +50,9 @@ All design tokens are defined in `:root` at the top of `src/styles/portfolio.css
 **Additional intentional styling colors:**
 - `#000000` — `.scroll-progress-bar` fill and active primary nav underline (`::after`).
 - `rgba(0, 0, 0, 0.08)` — `.scroll-progress` track.
-- Bootstrap buttons: `.btn-dark` (`#343a40` bg / `#ffffff` text) for primary CTAs and `.btn-outline-secondary` (`#6c757d` text/border) for secondary navigation actions.
+- Buttons: `.btn-dark` (`#343a40` bg / `#ffffff` text) for primary CTAs and `.btn-outline-secondary` (`#6c757d` text/border) for secondary navigation actions.
 - `.form-status`: confirmation text uses `#166534` (**6.37:1** on `--bg-subtle` `#f2f2f2` / **7.13:1** on `--bg-canvas` `#ffffff`).
+- `.form-error`: validation alert text uses `#b91c1c` (**5.78:1** on `--bg-subtle` `#f2f2f2` / **6.47:1** on `--bg-canvas` `#ffffff`).
 
 **Visual Restraint Rule:** Maintain the clean monochrome editorial palette (white canvas, subtle neutral cards, dark CTAs). Do not add bright accent colors, gradients, or drop shadows unless explicitly requested.
 
@@ -62,8 +62,8 @@ Fonts are loaded from Google Fonts in `index.html` (`preconnect` to `https://fon
 
 | Token | Font Stack | Loaded Weights | Usage |
 | --- | --- | --- | --- |
-| `--font-display` | `"Outfit", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif` | `500`, `600`, `700` | Display and section headings (`h1`, `h2`, `h3`) |
-| `--font-body` | `"Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif` | `400`, `500`, `600`, `700` | Body copy, navigation, metadata, buttons, form controls |
+| `--font-display` | `"Outfit", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif` | `600` | Display and section headings (`h1`, `h2`, `h3`) |
+| `--font-body` | `"Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif` | `400`, `500`, `600` | Body copy, navigation, metadata, buttons, form controls |
 
 **Typographic & Layout Conventions:**
 - Base font size is `16px` (`line-height: 1.65`; long-form prose uses `1.7`–`1.72`).
@@ -72,7 +72,7 @@ Fonts are loaded from Google Fonts in `index.html` (`preconnect` to `https://fon
 - Use `font-variant-numeric: tabular-nums` on numbered indices (`.skill-index`).
 - Do not reference font weights or families not loaded in `index.html`.
 - Standard container width is `1080px` (`padding: 0 24px`). Standard border radii are `8px` (inputs/controls), `10px` (inner media/chips), and `12px`–`16px` (cards/hero frames).
-- Preserve responsive breakpoints at `960px` (tablet grids), `767.98px` (Bootstrap `md` navbar collapse), and `720px` (mobile single-column layouts).
+- Preserve responsive breakpoints at `960px` (tablet grids), `767.98px` (mobile navbar collapse), and `720px` (mobile single-column layouts).
 
 ---
 
@@ -90,6 +90,7 @@ This portfolio highlights accessibility as a core UX value. All changes must mee
   - `.btn-dark` (`#ffffff` on `#343a40`): **11.51:1**
   - `.btn-outline-secondary` (`#6c757d` on `#ffffff`): **4.69:1**
   - `.form-status` (`#166534`): **7.13:1** on `#ffffff` / **6.37:1** on `#f2f2f2`
+  - `.form-error` (`#b91c1c`): **6.47:1** on `#ffffff` / **5.78:1** on `#f2f2f2`
 - **Guardrails:**
   - Never lighten muted text or focus outlines past `#666666` (lighter grays fail 4.5:1 on `--bg-subtle` `#f2f2f2`).
   - For status/feedback messages rendered inside `--bg-subtle` cards (such as `.contact-card`), verify ≥ 4.5:1 against `#f2f2f2` (use `#166534` or darker for green status text on `#f2f2f2`).
@@ -120,16 +121,17 @@ This portfolio highlights accessibility as a core UX value. All changes must mee
 
 Case study pages (`src/pages/CaseStudyPage.tsx`) embed interactive Figma prototypes defined in `src/data/portfolioData.ts`.
 
-- **Allowed origins:** Only embed trusted HTTPS Figma prototype URLs (`https://www.figma.com/embed?embed_host=share&url=...` with properly URL-encoded target URLs). Do not add third-party widgets, ad frames, or tracking iframes.
+- **Allowed origins:** Only embed trusted HTTPS Figma Embed Kit 2.0 prototype URLs (`https://embed.figma.com/proto/{file_key}/...?...&embed-host=share`). Do not use legacy Embed Kit 1.0 (`www.figma.com/embed?url=...`) URLs or add third-party widgets, ad frames, or tracking iframes.
 - **Required `<iframe>` attributes:**
   - `title`: non-empty, descriptive title (e.g., `study.prototypeIframeTitle`) for assistive technologies.
   - `loading="lazy"`: defer loading below-the-fold embeds to protect initial load performance.
-  - `allowFullScreen`: allow full-screen prototype inspection.
+  - `allow="fullscreen"` and `allowFullScreen`: allow full-screen prototype inspection.
+  - `referrerPolicy="strict-origin-when-cross-origin"`: preserve clean origin handling without leaking query strings.
   - `key={study.id}`: ensure React cleanly remounts the iframe when navigating directly between case studies.
 - **Responsive framing:**
   - Always wrap embeds in `.prototype-embed-frame` (`width: 100%`, `background-color: var(--bg-subtle)`, `border: 1px solid var(--border-hairline)`, `border-radius: 14px`, `overflow: hidden`).
   - Keep `iframe` fluid at `width: 100%; border: 0; display: block;` (`height: 560px` on desktop, `height: 420px` at `<= 720px`). Never use fixed pixel widths that trigger horizontal scrolling.
-- **Accessible context:** Always precede an embedded prototype with a section heading and concise description (`study.prototypeDescription`).
+- **Accessible context & fallback:** Always precede an embedded prototype with a section heading and concise description (`study.prototypeDescription`), and provide a direct external fallback link (`study.prototypeDirectUrl`) with `target="_blank"`, `rel="noopener noreferrer"`, and an accessible new-tab `aria-label` in case a visitor's browser blocks embedded content.
 
 ---
 
@@ -145,8 +147,8 @@ Case study pages (`src/pages/CaseStudyPage.tsx`) embed interactive Figma prototy
   - Include an explicit `aria-label` (e.g., `Email Micah Samter at ${SITE_EMAIL}`).
   - The portfolio has no backend server; `ContactPage.tsx` intentionally builds a `mailto:` URL using `encodeURIComponent` and updates the `#form-status` live region. Do not add third-party form services or secrets without explicit request.
 - **External CDN resources (`index.html`):**
-  - Keep CDN dependencies minimal and pinned to exact versions (`bootstrap@4.6.2` CSS only — no jQuery or Bootstrap JS scripts).
-  - Always include `crossorigin="anonymous"` on CDN `<link>` tags (and `defer` if any external `<script>` is ever explicitly requested).
+  - Keep third-party requests minimal (Google Fonts stylesheet only — no external CSS/JS framework CDNs).
+  - Always include `crossorigin="anonymous"` on any external `<link>` tags (and `defer` if any external `<script>` is ever explicitly requested).
   - Do not add third-party analytics, pixels, or tracking scripts without explicit user approval.
 
 ---

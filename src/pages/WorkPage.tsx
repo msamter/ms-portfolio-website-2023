@@ -38,6 +38,7 @@ export function WorkPage() {
                     width={study.heroWidth}
                     height={study.heroHeight}
                     fetchPriority={index === 0 ? 'high' : undefined}
+                    loading={index === 0 ? undefined : 'lazy'}
                     decoding="async"
                   />
                 </div>

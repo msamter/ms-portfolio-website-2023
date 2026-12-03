@@ -46,6 +46,7 @@ export interface CaseStudy {
   prototypeDescription: string;
   prototypeIframeTitle: string;
   prototypeEmbedUrl: string;
+  prototypeDirectUrl: string;
   tools: string[];
   prevLink: CaseStudyNavLink;
   nextLink: CaseStudyNavLink;
@@ -132,7 +133,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     lead: 'WellRead provides a curated list of top-rated books and allows users to find books in their local communities for book swaps and book clubs.',
     homeButtonAriaLabel: 'View WellRead mobile app case study',
     workButtonAriaLabel: 'View WellRead mobile app case study',
-    heroImage: '/images/wellread.svg',
+    heroImage: '/images/wellread.webp',
     heroAlt:
       'WellRead mobile app UI mockup displaying curated book discovery and local reading community screens',
     heroWidth: 492,
@@ -173,7 +174,9 @@ export const CASE_STUDIES: CaseStudy[] = [
       'Demo of the interactive Figma prototype for the WellRead mobile app.',
     prototypeIframeTitle: 'WellRead Figma Clickable Prototype',
     prototypeEmbedUrl:
-      'https://www.figma.com/embed?embed_host=share&url=https%3A%2F%2Fwww.figma.com%2Fproto%2FiQQcBf5bsWWrC2NGzIGBcy%2FM5-%257C-GP1-%257C-Wireframe-Prototype%3Fpage-id%3D2%253A3%26node-id%3D159%253A2064%26viewport%3D352%252C529%252C0.07%26scaling%3Dmin-zoom%26starting-point-node-id%3D159%253A2062',
+      'https://embed.figma.com/proto/iQQcBf5bsWWrC2NGzIGBcy/M5-%7C-GP1-%7C-Wireframe-Prototype?page-id=2%3A3&node-id=159-2064&starting-point-node-id=159%3A2062&scaling=min-zoom&embed-host=share',
+    prototypeDirectUrl:
+      'https://www.figma.com/proto/iQQcBf5bsWWrC2NGzIGBcy/M5-%7C-GP1-%7C-Wireframe-Prototype?page-id=2%3A3&node-id=159-2064&starting-point-node-id=159%3A2062&scaling=min-zoom',
     tools: ['Figma', 'FigJam', 'Miro', 'Trello', 'Google Workspace'],
     prevLink: {
       to: '/work',
@@ -203,7 +206,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     lead: 'A great organization that helps children get meals on the weekends.',
     homeButtonAriaLabel: 'View Backpack Buddies website redesign case study',
     workButtonAriaLabel: 'View Backpack Buddies website redesign case study',
-    heroImage: '/images/backpackbuddies.svg',
+    heroImage: '/images/backpackbuddies.webp',
     heroAlt:
       'Backpack Buddies non-profit responsive website redesign mockup shown on desktop and mobile devices',
     heroWidth: 512,
@@ -218,7 +221,9 @@ export const CASE_STUDIES: CaseStudy[] = [
       'Demo of the interactive Figma prototype for the redesigned Backpack Buddies website.',
     prototypeIframeTitle: 'Backpack Buddies Figma Clickable Prototype',
     prototypeEmbedUrl:
-      'https://www.figma.com/embed?embed_host=share&url=https%3A%2F%2Fwww.figma.com%2Fproto%2F7vVJPZRcPHFa3sE9Pr8Oyc%2FGP2-%257C-Presentation-File%3Fpage-id%3D0%253A1%26type%3Ddesign%26node-id%3D1-914%26viewport%3D728%252C132%252C0.09%26scaling%3Dmin-zoom%26starting-point-node-id%3D1%253A914%26show-proto-sidebar%3D1',
+      'https://embed.figma.com/proto/7vVJPZRcPHFa3sE9Pr8Oyc/GP2-%7C-Presentation-File?page-id=0%3A1&node-id=1-914&starting-point-node-id=1%3A914&scaling=min-zoom&show-proto-sidebar=true&embed-host=share',
+    prototypeDirectUrl:
+      'https://www.figma.com/proto/7vVJPZRcPHFa3sE9Pr8Oyc/GP2-%7C-Presentation-File?page-id=0%3A1&node-id=1-914&starting-point-node-id=1%3A914&scaling=min-zoom&show-proto-sidebar=1',
     tools: ['Figma', 'FigJam', 'Miro', 'Trello', 'Google Workspace'],
     prevLink: {
       to: '/casestudy1',
@@ -248,7 +253,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     lead: "The redesign of the government agency's website is a step towards improving user experience and accessibility, and the agency should continue to explore new and innovative ways to enhance its services and support users.",
     homeButtonAriaLabel: 'View Energy.gov website redesign case study',
     workButtonAriaLabel: 'View Department of Energy website redesign case study',
-    heroImage: '/images/energy.svg',
+    heroImage: '/images/energy.webp',
     heroAlt:
       'Department of Energy (Energy.gov) responsive website redesign mockup shown on desktop and mobile devices',
     heroWidth: 512,
@@ -263,7 +268,9 @@ export const CASE_STUDIES: CaseStudy[] = [
       'Demo of the interactive Figma prototype for the redesigned Energy.gov experience.',
     prototypeIframeTitle: 'Department of Energy Figma Clickable Prototype',
     prototypeEmbedUrl:
-      'https://www.figma.com/embed?embed_host=share&url=https%3A%2F%2Fwww.figma.com%2Fproto%2FBsfb2IotVOBfHmi5eN6PNG%2FModule-11-12-Challenge-Design-File%3Fpage-id%3D0%253A1%26type%3Ddesign%26node-id%3D39-3492%26viewport%3D902%252C249%252C0.09%26scaling%3Dmin-zoom%26starting-point-node-id%3D39%253A3492%26show-proto-sidebar%3D1',
+      'https://embed.figma.com/proto/Bsfb2IotVOBfHmi5eN6PNG/Module-11-12-Challenge-Design-File?page-id=0%3A1&node-id=39-3492&starting-point-node-id=39%3A3492&scaling=min-zoom&show-proto-sidebar=true&embed-host=share',
+    prototypeDirectUrl:
+      'https://www.figma.com/proto/Bsfb2IotVOBfHmi5eN6PNG/Module-11-12-Challenge-Design-File?page-id=0%3A1&node-id=39-3492&starting-point-node-id=39%3A3492&scaling=min-zoom&show-proto-sidebar=1',
     tools: ['Figma', 'FigJam', 'InVision', 'Adobe Color', 'Google Workspace'],
     prevLink: {
       to: '/casestudy2',
