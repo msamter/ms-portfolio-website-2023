@@ -9,6 +9,12 @@ export function ContactPage() {
   const [subject, setSubject] = useState('');
   const [message, setMessage] = useState('');
   const [submitted, setSubmitted] = useState(false);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+
+  const clearFeedback = () => {
+    if (submitted) setSubmitted(false);
+    if (errorMessage) setErrorMessage(null);
+  };
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -18,6 +24,8 @@ export function ContactPage() {
     const trimmedMessage = message.trim();
 
     if (!trimmedName || !trimmedEmail || !trimmedSubject || !trimmedMessage) {
+      setSubmitted(false);
+      setErrorMessage('Please fill out all fields before sending your message.');
       return;
     }
 
@@ -27,6 +35,7 @@ export function ContactPage() {
     )}&body=${encodeURIComponent(body)}`;
 
     window.location.href = mailto;
+    setErrorMessage(null);
     setSubmitted(true);
     setName('');
     setEmail('');
@@ -63,7 +72,10 @@ export function ContactPage() {
                   name="name"
                   autoComplete="name"
                   value={name}
-                  onChange={(e) => setName(e.target.value)}
+                  onChange={(e) => {
+                    clearFeedback();
+                    setName(e.target.value);
+                  }}
                   required
                 />
               </div>
@@ -76,7 +88,10 @@ export function ContactPage() {
                   name="email"
                   autoComplete="email"
                   value={email}
-                  onChange={(e) => setEmail(e.target.value)}
+                  onChange={(e) => {
+                    clearFeedback();
+                    setEmail(e.target.value);
+                  }}
                   required
                 />
               </div>
@@ -88,7 +103,10 @@ export function ContactPage() {
                   id="subject"
                   name="subject"
                   value={subject}
-                  onChange={(e) => setSubject(e.target.value)}
+                  onChange={(e) => {
+                    clearFeedback();
+                    setSubject(e.target.value);
+                  }}
                   required
                 />
               </div>
@@ -99,7 +117,10 @@ export function ContactPage() {
                   id="message"
                   name="message"
                   value={message}
-                  onChange={(e) => setMessage(e.target.value)}
+                  onChange={(e) => {
+                    clearFeedback();
+                    setMessage(e.target.value);
+                  }}
                   required
                 />
               </div>
@@ -113,6 +134,12 @@ export function ContactPage() {
                   Send Message
                 </button>
               </div>
+
+              {errorMessage && (
+                <p id="form-error" className="form-error" role="alert">
+                  {errorMessage}
+                </p>
+              )}
 
               <p
                 id="form-status"

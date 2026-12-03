@@ -5,6 +5,9 @@
 node_modules/
 bun.lock
 
+# Build output
+dist/
+
 # Environment variables
 .env
 .env.*

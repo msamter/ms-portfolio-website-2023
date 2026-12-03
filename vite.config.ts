@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
-import { STATIC_ROUTES, type RouteMeta } from './src/data/routeMeta.ts';
+import { ROUTE_META, STATIC_ROUTES, type RouteMeta } from './src/data/routeMeta.ts';
 
 function escapeAttr(value: string): string {
   return value.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
@@ -52,7 +52,11 @@ function spaStaticRoutesPlugin(): Plugin {
       const baseHtml = fs.readFileSync(indexPath, 'utf8');
 
       // GitHub Pages and generic static host SPA fallback
-      fs.writeFileSync(path.join(outDir, '404.html'), baseHtml, 'utf8');
+      fs.writeFileSync(
+        path.join(outDir, '404.html'),
+        withRouteMeta(baseHtml, ROUTE_META.notFound),
+        'utf8'
+      );
 
       // Generate real HTML entry points for every clean route and legacy .html route
       for (const routeMeta of STATIC_ROUTES) {
